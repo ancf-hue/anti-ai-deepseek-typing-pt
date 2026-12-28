@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<!-- anti-ia · academia deepseek · treino de digitação
+     сборка v2.0 · 12.2026 · interface em português · ABNT2 · teclas mortas · voz pt-BR · modo estrito · recorde -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="treinador de digitação offline e gratuito em português (ABNT2): letras acentuadas com teclas mortas, voz em português, animação, modo estrito, estatísticas e recorde. um único index.html, sem internet.">
+    <meta name="theme-color" content="#0b0f1a">
+    <title>anti-ia · academia deepseek · treino de digitação</title>
+
+    <!-- ===== FAVICON (arquivo ao lado do index.html) ===== -->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="favicon.ico">
+
+    <style>
+        :root {
+            --mint: #00ffb3;
+            --mint-soft: #88ffd0;
+            --blue: #5a9be0;
+            --red: #ff4d6d;
+            --gold: #ffd966;
+            --ink: #04120d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b0f1a 0%, #141b2b 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        /* ===== fundo animado ===== */
+        .bg-orb {
+            position: fixed;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .orb-a { background: #00ffb3; top: -120px; left: -100px; animation: floatOrb 19s ease-in-out infinite alternate; }
+        .orb-b { background: #3a6bff; bottom: -140px; right: -100px; animation: floatOrb 23s ease-in-out infinite alternate-reverse; }
+        .orb-c { background: #ff4d6d; top: 40%; left: 60%; width: 300px; height: 300px; opacity: 0.10; animation: floatOrb 27s ease-in-out infinite alternate; }
+
+        @keyframes floatOrb {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(70px, 50px) scale(1.15); }
+        }
+
+        .academy-card {
+            position: relative;
+            z-index: 1;
+            max-width: 1180px;
+            width: 100%;
+            background: rgba(18, 26, 40, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 255, 180, 0.25);
+            border-radius: 40px;
+            padding: 28px 32px 36px;
+            box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.1) inset;
+        }
+
+        /* ===== entrada das seções ===== */
+        .academy-card > * { animation: fadeUp 0.55s ease both; }
+        .academy-card > *:nth-child(1) { animation-delay: 0.03s; }
+        .academy-card > *:nth-child(2) { animation-delay: 0.09s; }
+        .academy-card > *:nth-child(3) { animation-delay: 0.15s; }
+        .academy-card > *:nth-child(4) { animation-delay: 0.21s; }
+        .academy-card > *:nth-child(5) { animation-delay: 0.27s; }
+        .academy-card > *:nth-child(6) { animation-delay: 0.33s; }
+        .academy-card > *:nth-child(7) { animation-delay: 0.39s; }
+        .academy-card > *:nth-child(8) { animation-delay: 0.45s; }
+        .academy-card > *:nth-child(9) { animation-delay: 0.51s; }
+        .academy-card > *:nth-child(10) { animation-delay: 0.57s; }
+        .academy-card > *:nth-child(11) { animation-delay: 0.63s; }
+        .academy-card > *:nth-child(12) { animation-delay: 0.69s; }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== cabeçalho com FAVICON ===== */
+        .header-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .project-title { display: flex; align-items: center; gap: 16px; }
+
+        .favicon-logo {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 14px rgba(0, 255, 180, 0.6));
+            border-radius: 14px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            flex-shrink: 0;
+        }
+
+        .project-title-text h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            background: linear-gradient(130deg, #c0ffee 0%, #88ffd0 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .project-title-text span {
+            font-size: 0.9rem;
+            color: #6c8c9c;
+            display: block;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .anti-ai-tag {
+            background: rgba(255, 70, 70, 0.15);
+            border: 1px solid #ff4d6d;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #ff8a9f;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 60, 100, 0.3);
+            animation: tagBreath 3.2s ease-in-out infinite;
+        }
+
+        @keyframes tagBreath {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 60, 100, 0.25); }
+            50%      { box-shadow: 0 0 22px rgba(255, 60, 100, 0.5); }
+        }
+
+        /* ===== som / voz / recorde ===== */
+        .control-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #2f4660;
+            border-radius: 100px;
+            padding: 9px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #8aa3b8;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .chip:hover { border-color: var(--mint); color: #eef9ff; transform: translateY(-1px); }
+        .chip.on {
+            border-color: var(--mint);
+            color: var(--mint);
+            background: rgba(0, 255, 180, 0.08);
+            box-shadow: 0 0 14px rgba(0, 255, 180, 0.18);
+        }
+        .chip:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+        .record-chip {
+            margin-left: auto;
+            background: rgba(255, 217, 102, 0.08);
+            border: 1px solid rgba(255, 217, 102, 0.45);
+            border-radius: 100px;
+            padding: 9px 18px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 0.3px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .voice-hint {
+            width: 100%;
+            font-size: 0.78rem;
+            color: #56718a;
+            letter-spacing: 0.2px;
+        }
+
+        /* ===== aviso de layout ===== */
+        .layout-hint {
+            background: rgba(255, 180, 0, 0.12);
+            border: 1px solid #ffb400;
+            border-radius: 18px;
+            padding: 12px 18px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--gold);
+            line-height: 1.5;
+            animation: slideDown 0.3s ease;
+        }
+        .layout-hint[hidden] { display: none; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== dica de acento (tecla morta) ===== */
+        .accent-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(90, 155, 224, 0.12);
+            border: 1px solid var(--blue);
+            border-radius: 100px;
+            padding: 9px 20px;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #aad0ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            animation: slideDown 0.3s ease;
+        }
+        .accent-hint:hover { background: rgba(90, 155, 224, 0.25); color: #fff; box-shadow: 0 0 18px rgba(90, 155, 224, 0.4); }
+        .accent-hint[hidden] { display: none; }
+        .accent-hint .combo { color: var(--mint); }
+        .accent-hint .tap { font-size: 0.75rem; color: #6c8c9c; font-family: 'Segoe UI', system-ui, sans-serif; font-weight: 600; }
+
+        /* ===== instruções ===== */
+        .instructions {
+            background: linear-gradient(145deg, rgba(0, 180, 255, 0.06) 0%, rgba(0, 255, 180, 0.04) 100%);
+            border: 1px solid rgba(90, 155, 224, 0.35);
+            border-radius: 28px;
+            padding: 24px 28px;
+            margin-bottom: 24px;
+            box-shadow: 0 0 24px rgba(0, 120, 255, 0.06) inset;
+        }
+
+        .instructions-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #aad0ff;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .instructions-title .ico { font-size: 1.4rem; }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .instruction-step {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid #223349;
+            border-radius: 18px;
+            padding: 14px 16px;
+            transition: border 0.2s, transform 0.2s;
+        }
+        .instruction-step:hover { border-color: var(--mint); transform: translateY(-2px); }
+
+        .step-num {
+            flex-shrink: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--mint);
+            color: var(--ink);
+            font-weight: 800;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 12px rgba(0, 255, 180, 0.5);
+        }
+
+        .step-text { font-size: 0.9rem; color: #b7d0e0; line-height: 1.55; }
+        .step-text strong { color: #eef9ff; font-weight: 600; }
+
+        .instruction-note {
+            margin-top: 14px;
+            padding: 12px 16px;
+            background: rgba(255, 180, 0, 0.08);
+            border-left: 3px solid #ffb400;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            color: #e0c88a;
+            line-height: 1.6;
+        }
+        .instruction-note strong { color: var(--gold); }
+
+        /* ===== estatísticas ===== */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 28px;
+            padding: 16px 24px;
+            margin-bottom: 12px;
+            border: 1px solid #2e3f55;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .stat-item { display: flex; align-items: center; gap: 12px; color: #b7d0e0; font-weight: 500; }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #00ffc3;
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            text-shadow: 0 0 8px rgba(0, 255, 195, 0.5);
+        }
+        .stat-value.errors { color: #ff8a9f; text-shadow: 0 0 8px rgba(255, 77, 109, 0.5); }
+        .stat-value.streak { color: #ffb46b; text-shadow: 0 0 8px rgba(255, 160, 80, 0.5); transition: all 0.2s; }
+        .stat-value.streak.hot { color: #ff9040; text-shadow: 0 0 16px rgba(255, 140, 60, 0.9); transform: scale(1.08); }
+        .stat-value.streak.blaze { color: #ff6b4d; text-shadow: 0 0 22px rgba(255, 100, 60, 1); transform: scale(1.16); }
+
+        .stat-label { font-size: 0.9rem; opacity: 0.8; }
+
+        .bump { animation: bump 0.25s ease; }
+        @keyframes bump {
+            0% { transform: scale(1); }
+            40% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        .timer-box {
+            background: #1a2538;
+            padding: 8px 24px;
+            border-radius: 40px;
+            border: 1px solid #3e5a77;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #eef9ff;
+            letter-spacing: 2px;
+            font-variant-numeric: tabular-nums;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.1);
+        }
+
+        /* ===== progresso ===== */
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            padding: 0 6px;
+        }
+        .progress-track {
+            flex: 1;
+            height: 12px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #223349;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #00ffb3, #37b6ff);
+            transition: width 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+            animation: shimmer 1.6s linear infinite;
+        }
+        @keyframes shimmer {
+            from { transform: translateX(-100%); }
+            to   { transform: translateX(100%); }
+        }
+        .progress-label {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--mint);
+            min-width: 48px;
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ===== texto para digitar ===== */
+        .text-to-type {
+            background: #0c121e;
+            border-radius: 28px;
+            padding: 24px 28px;
+            font-size: 1.5rem;
+            line-height: 1.75;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            letter-spacing: 0.5px;
+            color: #93a9c2;
+            border: 2px solid #1f3145;
+            margin-bottom: 20px;
+            box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.6);
+            min-height: 130px;
+            cursor: text;
+        }
+
+        .text-to-type .word { display: inline-block; white-space: pre; font-family: inherit; }
+        .text-to-type .ch { font-family: inherit; border-radius: 3px; transition: color 0.1s; }
+        .text-to-type .ch.correct {
+            color: var(--mint);
+            text-shadow: 0 0 6px rgba(0, 255, 179, 0.5);
+            background: rgba(0, 255, 170, 0.05);
+        }
+        .text-to-type .ch.current {
+            color: #ffffff;
+            background: rgba(0, 255, 200, 0.16);
+            box-shadow: inset 0 -3px 0 var(--mint);
+            animation: caretPulse 1.1s ease-in-out infinite;
+        }
+        @keyframes caretPulse {
+            0%, 100% { box-shadow: inset 0 -3px 0 var(--mint); background: rgba(0, 255, 200, 0.16); }
+            50%      { box-shadow: inset 0 -3px 0 #37b6ff; background: rgba(55, 182, 255, 0.18); }
+        }
+        .text-to-type .ch.pop { animation: charPop 0.18s ease; }
+        @keyframes charPop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.35); }
+            100% { transform: scale(1); }
+        }
+        .text-to-type .ch { display: inline-block; }
+        .text-to-type .word .ch { display: inline; }
+        .text-to-type .ch.pop { display: inline-block; }
+
+        .complete-message .ch {
+            color: var(--mint) !important;
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 6px var(--mint); }
+            to   { text-shadow: 0 0 18px var(--mint), 0 0 30px var(--mint); }
+        }
+
+        /* ===== campo de entrada ===== */
+        .input-area { display: flex; gap: 20px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+
+        .typing-input {
+            flex: 1;
+            min-width: 240px;
+            background: #0a101c;
+            border: 2px solid #2b4058;
+            border-radius: 24px;
+            padding: 16px 24px;
+            font-size: 1.4rem;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            letter-spacing: 0.8px;
+            caret-color: var(--mint);
+        }
+        .typing-input:focus {
+            border-color: var(--mint);
+            box-shadow: 0 0 25px rgba(0, 255, 180, 0.3);
+            background: #0d1525;
+        }
+        .typing-input::placeholder { color: #3a4f66; font-size: 1.1rem; }
+        .typing-input:disabled { opacity: 0.6; cursor: not-allowed; }
+        .typing-input.shake { animation: shakeX 0.3s ease; border-color: var(--red) !important; box-shadow: 0 0 25px rgba(255, 77, 109, 0.4) !important; }
+
+        @keyframes shakeX {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(3px); }
+        }
+
+        .btn-reset {
+            background: #1b2940;
+            border: 1px solid #2f4660;
+            border-radius: 60px;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #aad0ff;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+        .btn-reset:hover {
+            background: #253b57;
+            color: #fff;
+            border-color: var(--mint);
+            box-shadow: 0 0 20px rgba(0, 255, 180, 0.3);
+        }
+        .btn-reset:active { transform: scale(0.97); }
+
+        .input-hint {
+            font-size: 0.8rem;
+            color: #56718a;
+            margin-bottom: 18px;
+            padding: 0 8px;
+            letter-spacing: 0.3px;
+        }
+        .input-hint b { color: #8aa3b8; font-weight: 600; }
+
+        /* ===== teclado ===== */
+        .keyboard-section {
+            margin-top: 8px;
+            background: rgba(0, 0, 0, 0.35);
+            border-radius: 28px;
+            padding: 18px 16px 14px;
+            border: 1px solid #223349;
+        }
+
+        .keyboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 0 6px;
+        }
+        .keyboard-header .kb-title {
+            font-size: 0.85rem;
+            color: #6c8c9c;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .finger-legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.72rem; color: #8aa3b8; }
+        .finger-legend .dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+            vertical-align: middle;
+        }
+
+        .keyboard { display: flex; flex-direction: column; gap: 6px; user-select: none; }
+        .kb-row { display: flex; justify-content: center; gap: 6px; }
+
+        .key {
+            position: relative;
+            flex: 1;
+            max-width: 64px;
+            min-width: 40px;
+            height: 58px;
+            background: linear-gradient(180deg, #223349 0%, #182436 100%);
+            border-radius: 10px;
+            border: 1px solid #2f4660;
+            border-bottom: 3px solid #0e1725;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'JetBrains Mono', 'Fira Code', monospace;
+            transition: transform 0.08s, box-shadow 0.12s, background 0.12s;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .key .char { font-size: 1.15rem; font-weight: 600; color: #c8dbeb; line-height: 1; font-family: inherit; }
+        .key.wide { max-width: none; flex: 2; }
+        .key.space { flex: 8; max-width: none; }
+        .key.space .char { font-size: 0.8rem; }
+
+        .key.pressed {
+            transform: translateY(2px) scale(0.96);
+            border-color: var(--mint);
+            box-shadow: 0 0 14px rgba(0, 255, 180, 0.5);
+        }
+
+        .key.active-key {
+            background: linear-gradient(180deg, #00ffb3 0%, #00c98d 100%) !important;
+            border-color: #00ffc3;
+            transform: translateY(1px);
+            z-index: 2;
+            animation: activeGlow 1.4s ease-in-out infinite;
+        }
+        @keyframes activeGlow {
+            0%, 100% { box-shadow: 0 0 12px rgba(0, 255, 180, 0.55), inset 0 1px 0 rgba(255,255,255,0.4); }
+            50%      { box-shadow: 0 0 26px rgba(0, 255, 180, 0.95), inset 0 1px 0 rgba(255,255,255,0.4); }
+        }
+        .key.active-key .char { color: var(--ink); }
+
+        .key.dead-hint {
+            border-color: var(--blue);
+            box-shadow: 0 0 16px rgba(90, 155, 224, 0.7);
+            animation: deadPulse 1.1s ease-in-out infinite;
+            z-index: 1;
+        }
+        .key.dead-hint .char { color: #aad0ff; }
+        @keyframes deadPulse {
+            0%, 100% { box-shadow: 0 0 8px rgba(90, 155, 224, 0.5); }
+            50%      { box-shadow: 0 0 20px rgba(90, 155, 224, 0.95); }
+        }
+
+        .keyboard .key.error-key {
+            background: linear-gradient(180deg, #ff4d6d 0%, #c22743 100%) !important;
+            border-color: #ff8a9f;
+            animation: errorFlash 0.26s ease;
+        }
+        .keyboard .key.error-key .char { color: #ffffff; }
+        @keyframes errorFlash {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            50% { transform: translateX(3px); }
+            75% { transform: translateX(-2px); }
+            100% { transform: translateX(0); }
+        }
+
+        .key.home-marker::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            width: 18px;
+            height: 3px;
+            border-radius: 2px;
+            background: #4e6a85;
+        }
+        .key.active-key.home-marker::after { background: var(--ink); }
+
+        .key.f-left-pinky   { border-bottom-color: #e05a8a; background: linear-gradient(180deg, #3a2531 0%, #241820 100%); }
+        .key.f-left-ring    { border-bottom-color: #e0a25a; background: linear-gradient(180deg, #3a3020 0%, #241f15 100%); }
+        .key.f-left-middle  { border-bottom-color: #e0d45a; background: linear-gradient(180deg, #373a1c 0%, #222412 100%); }
+        .key.f-left-index   { border-bottom-color: #6ce05a; background: linear-gradient(180deg, #1f3a25 0%, #142418 100%); }
+        .key.f-thumb        { border-bottom-color: #5ad4e0; background: linear-gradient(180deg, #1c333a 0%, #121f24 100%); }
+        .key.f-right-index  { border-bottom-color: #5a9be0; background: linear-gradient(180deg, #1c2c3a 0%, #121c24 100%); }
+        .key.f-right-middle { border-bottom-color: #8a5ae0; background: linear-gradient(180deg, #291c3a 0%, #1a1224 100%); }
+        .key.f-right-ring   { border-bottom-color: #d45ae0; background: linear-gradient(180deg, #371c3a 0%, #221224 100%); }
+        .key.f-right-pinky  { border-bottom-color: #ff6b6b; background: linear-gradient(180deg, #3a1c1c 0%, #241212 100%); }
+
+        /* ===== apoio ao projeto ===== */
+        .support-section {
+            margin-top: 32px;
+            background: linear-gradient(145deg, rgba(0, 255, 180, 0.08) 0%, rgba(0, 120, 255, 0.06) 100%);
+            border: 1px solid rgba(0, 255, 180, 0.35);
+            border-radius: 28px;
+            padding: 28px 32px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 180, 0.08) inset, 0 0 20px rgba(0, 255, 180, 0.05);
+        }
+        .support-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            color: var(--mint);
+            text-shadow: 0 0 16px rgba(0, 255, 180, 0.4);
+            margin-bottom: 12px;
+        }
+        .support-text { font-size: 1rem; color: #b7d0e0; line-height: 1.65; max-width: 760px; margin: 0 auto 8px; }
+        .support-text strong { color: #ffffff; font-weight: 600; }
+
+        .phone-line {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 20px auto 12px;
+            background: rgba(0, 0, 0, 0.45);
+            border: 1px solid #2e4055;
+            border-radius: 60px;
+            padding: 14px 24px;
+            max-width: 620px;
+        }
+        .phone-label { font-size: 0.85rem; color: #8aa3b8; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 600; }
+        .phone-number { font-size: 1.5rem; font-weight: 700; color: #eef9ff; letter-spacing: 1.5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        .btn-copy {
+            background: var(--mint);
+            border: none;
+            border-radius: 40px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 0 18px rgba(0, 255, 180, 0.4);
+        }
+        .btn-copy:hover { background: #5affd0; transform: scale(1.04); box-shadow: 0 0 28px rgba(0, 255, 180, 0.7); }
+        .btn-copy:active { transform: scale(0.97); }
+        .btn-copy.copied { background: #ffffff; color: var(--ink); }
+
+        .support-note { font-size: 0.9rem; color: #6c8c9c; margin-top: 6px; }
+
+        .catalog-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 22px;
+            padding: 14px 28px;
+            background: rgba(90, 155, 224, 0.12);
+            border: 1px solid #5a9be0;
+            border-radius: 60px;
+            color: #aad0ff;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .catalog-link:hover {
+            background: rgba(90, 155, 224, 0.25);
+            color: #ffffff;
+            box-shadow: 0 0 24px rgba(90, 155, 224, 0.4);
+            border-color: #88bbff;
+            transform: translateY(-1px);
+        }
+
+        .support-thanks { margin-top: 20px; font-size: 1.05rem; color: #ff8ab0; font-weight: 600; letter-spacing: 0.5px; }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: #3e5a77;
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .footer-note span { opacity: 0.7; }
+
+        /* ===== modal de resultado ===== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            background: rgba(4, 8, 16, 0.72);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+        .modal-card {
+            max-width: 560px;
+            width: 100%;
+            background: linear-gradient(160deg, #131c2e 0%, #0e1524 100%);
+            border: 1px solid rgba(0, 255, 180, 0.45);
+            border-radius: 32px;
+            padding: 30px 30px 26px;
+            text-align: center;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.85), 0 0 40px rgba(0, 255, 180, 0.12);
+            transform: scale(0.92) translateY(12px);
+            transition: transform 0.25s ease;
+        }
+        .modal-overlay.show .modal-card { transform: scale(1) translateY(0); }
+
+        .modal-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--mint);
+            text-shadow: 0 0 16px rgba(0, 255, 180, 0.5);
+            margin-bottom: 6px;
+        }
+
+        .stars-row { font-size: 2.1rem; letter-spacing: 8px; margin: 8px 0 2px; min-height: 46px; }
+        .star { color: #2b4058; display: inline-block; }
+        .star.filled { color: var(--gold); text-shadow: 0 0 14px rgba(255, 217, 102, 0.7); animation: starPop 0.45s ease both; }
+        @keyframes starPop {
+            0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+            60% { transform: scale(1.4) rotate(8deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        .rating-label { font-size: 1rem; color: #aad0ff; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .ms-item {
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid #223349;
+            border-radius: 16px;
+            padding: 12px 8px;
+        }
+        .ms-value { font-size: 1.45rem; font-weight: 700; color: #00ffc3; font-variant-numeric: tabular-nums; }
+        .ms-value.red { color: #ff8a9f; }
+        .ms-value.gold { color: var(--gold); }
+        .ms-label { font-size: 0.72rem; color: #6c8c9c; text-transform: uppercase; letter-spacing: 0.8px; margin-top: 4px; }
+
+        .record-badge {
+            display: inline-block;
+            background: rgba(255, 217, 102, 0.12);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            border-radius: 100px;
+            padding: 8px 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+            animation: bump 0.5s ease;
+            text-shadow: 0 0 10px rgba(255, 217, 102, 0.6);
+        }
+        .record-badge[hidden] { display: none; }
+
+        .modal-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+        .btn-primary {
+            background: var(--mint);
+            border: none;
+            border-radius: 60px;
+            padding: 13px 26px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 18px rgba(0, 255, 180, 0.4);
+        }
+        .btn-primary:hover { background: #5affd0; transform: translateY(-1px); box-shadow: 0 0 28px rgba(0, 255, 180, 0.7); }
+
+        .btn-secondary {
+            background: rgba(90, 155, 224, 0.12);
+            border: 1px solid #5a9be0;
+            border-radius: 60px;
+            padding: 13px 26px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: #aad0ff;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(90, 155, 224, 0.25); color: #fff; }
+
+        .modal-hint { margin-top: 14px; font-size: 0.8rem; color: #56718a; }
+
+        /* ===== confete ===== */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            z-index: 80;
+            pointer-events: none;
+        }
+
+        button:focus-visible, a:focus-visible, input:focus-visible {
+            outline: 2px solid var(--mint);
+            outline-offset: 2px;
+        }
+
+        /* ===== acessibilidade: menos movimento ===== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+
+        @media (max-width: 900px) {
+            .key { min-width: 32px; height: 50px; }
+            .key .char { font-size: 1rem; }
+        }
+
+        @media (max-width: 650px) {
+            .academy-card { padding: 20px; border-radius: 28px; }
+            .favicon-logo { width: 48px; height: 48px; }
+            .project-title-text h1 { font-size: 1.4rem; }
+            .instructions { padding: 18px; }
+            .instructions-grid { grid-template-columns: 1fr; }
+            .text-to-type { font-size: 1.15rem; padding: 18px; min-height: 110px; }
+            .typing-input { font-size: 1.1rem; padding: 14px 18px; }
+            .stat-value { font-size: 1.5rem; }
+            .timer-box { font-size: 1.4rem; padding: 6px 16px; }
+            .key { min-width: 26px; height: 42px; border-radius: 7px; }
+            .key .char { font-size: 0.85rem; }
+            .kb-row { gap: 4px; }
+            .finger-legend { display: none; }
+            .support-section { padding: 22px 18px; }
+            .support-title { font-size: 1.25rem; }
+            .phone-line { padding: 12px 16px; gap: 10px; }
+            .phone-number { font-size: 1.2rem; }
+            .phone-label { font-size: 0.75rem; }
+            .record-chip { margin-left: 0; }
+            .modal-card { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-orb orb-a"></div>
+<div class="bg-orb orb-b"></div>
+<div class="bg-orb orb-c"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<noscript><p style="color:#ffd966;text-align:center;width:100%">é preciso ativar o JavaScript para usar este treinador</p></noscript>
+
+<div class="academy-card">
+
+    <!-- ===== cabeçalho com FAVICON ===== -->
+    <div class="header-badge">
+        <div class="project-title">
+            <img
+                src="favicon.ico"
+                alt="Anti-AI Shield"
+                class="favicon-logo"
+                onerror="this.style.display='none'"
+            >
+            <div class="project-title-text">
+                <h1>anti-ia · academia deepseek</h1>
+                <span>treino de digitação · método às cegas</span>
+            </div>
+        </div>
+        <div class="anti-ai-tag">ANTI-IA</div>
+    </div>
+
+    <!-- ===== som / voz / recorde ===== -->
+    <div class="control-bar">
+        <button class="chip on" id="soundToggle" aria-pressed="true">🔊 som: ligado</button>
+        <button class="chip on" id="voiceToggle" aria-pressed="true">🗣 voz: ligada</button>
+        <button class="chip" id="speakTextBtn">📖 ler texto</button>
+        <span class="record-chip" id="recordChip">🏆 recorde: —</span>
+        <span class="voice-hint" id="voiceHint">🔈 o som é sintetizado no navegador; a voz usa a voz portuguesa do sistema — funciona offline se estiver instalada localmente.</span>
+    </div>
+
+    <!-- ===== instruções ===== -->
+    <div class="instructions">
+        <div class="instructions-title">
+            <span class="ico">📖</span> como usar o treinador
+        </div>
+        <div class="instructions-grid">
+            <div class="instruction-step">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <strong>Sente-se direito.</strong> Cotovelos a ~90°, pulsos suspensos, dedos levemente curvados. Não olhe para o teclado — essa é a regra número um da digitação às cegas.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <strong>Encontre a posição base.</strong> Mão esquerda: <strong>A S D F</strong>. Direita: <strong>J K L Ç</strong>. Sob <strong>F</strong> e <strong>J</strong> há marcas em relevo (sublinhadas no teclado).
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <strong>Ative o layout português (ABNT2).</strong> Letras acentuadas usam <strong>teclas mortas</strong>: <strong>´ + a = á</strong>, <strong>~ + a = ã</strong>, <strong>shift+~ + a = â</strong>. A dica azul mostra a combinação.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">4</div>
+                <div class="step-text">
+                    <strong>Comece a digitar</strong> no campo. A tecla <strong>verde</strong> no teclado virtual é a que você deve apertar agora; a <strong>azul</strong> é a tecla morta do acento. No celular, dá para tocar nas teclas da tela.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">5</div>
+                <div class="step-text">
+                    <strong>Observe a cor dos dedos.</strong> Cada dedo tem sua cor (legenda acima do teclado). Os indicadores cobrem duas colunas, os demais uma. Depois de tocar, o dedo <strong>volta à posição base</strong>.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">6</div>
+                <div class="step-text">
+                    <strong>Acompanhe as estatísticas:</strong> palavras/min, precisão, erros e sequência 🔥. Modo estrito: a tecla errada <strong>não é digitada</strong> — um flash vermelho e o som indicam a tecla certa.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">7</div>
+                <div class="step-text">
+                    <strong>Termine o texto</strong> — aparecem o resultado, as estrelas e o confete 🎉. <strong>⟳ recomeçar</strong> ou <strong>Esc</strong> dão um novo texto. O melhor resultado vira recorde.
+                </div>
+            </div>
+            <div class="instruction-step">
+                <div class="step-num">8</div>
+                <div class="step-text">
+                    <strong>Treine todos os dias</strong> por 15–20 minutos. Regularidade importa mais que duração. Não espie — mesmo que devagar, senão o hábito antigo se fixa.
+                </div>
+            </div>
+        </div>
+        <div class="instruction-note">
+            <strong>⚠️ regra de ouro:</strong> olhe apenas para o texto e para a tecla destacada. As mãos devem memorizar as posições <strong>muscularmente</strong>. O som das teclas e a voz em português podem ser desligados nos botões acima — eles ajudam a manter o ritmo sem olhar para a tela.
+        </div>
+    </div>
+
+    <!-- ===== estatísticas ===== -->
+    <div class="stats-bar">
+        <div class="stat-item">
+            <div class="stat-value" id="wpmDisplay">0</div>
+            <div class="stat-label">palavras/min</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value" id="accuracyDisplay">100%</div>
+            <div class="stat-label">precisão</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value errors" id="errorsDisplay">0</div>
+            <div class="stat-label">erros</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-value streak" id="streakDisplay">0</div>
+            <div class="stat-label">sequência 🔥</div>
+        </div>
+        <div class="timer-box" id="timerDisplay">00:00</div>
+    </div>
+
+    <!-- ===== progresso ===== -->
+    <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="progress-label" id="progressLabel">0%</div>
+    </div>
+
+    <!-- ===== aviso de layout ===== -->
+    <div class="layout-hint" id="layoutHint" hidden></div>
+
+    <!-- ===== dica de acento ===== -->
+    <button class="accent-hint" id="accentHint" hidden></button>
+
+    <!-- ===== texto ===== -->
+    <div class="text-to-type" id="textContainer"></div>
+
+    <!-- ===== campo de entrada ===== -->
+    <div class="input-area">
+        <input
+            type="text"
+            id="typingInput"
+            class="typing-input"
+            placeholder="comece a digitar aqui..."
+            autofocus
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            maxlength="512"
+            aria-label="campo de digitação"
+        >
+        <button class="btn-reset" id="resetButton">
+            <span>⟳</span> recomeçar
+        </button>
+    </div>
+    <div class="input-hint"><b>esc</b> — novo texto · <b>backspace</b> — um passo atrás · as teclas na tela podem ser clicadas com o mouse ou o dedo</div>
+
+    <!-- ===== teclado virtual (ABNT2) ===== -->
+    <div class="keyboard-section">
+        <div class="keyboard-header">
+            <div class="kb-title">layout português ABNT2 · dica de dedos</div>
+            <div class="finger-legend">
+                <span><i class="dot" style="background:#e05a8a"></i>mindinho esq.</span>
+                <span><i class="dot" style="background:#e0a25a"></i>anelar esq.</span>
+                <span><i class="dot" style="background:#e0d45a"></i>médio esq.</span>
+                <span><i class="dot" style="background:#6ce05a"></i>indicador esq.</span>
+                <span><i class="dot" style="background:#5ad4e0"></i>polegares</span>
+                <span><i class="dot" style="background:#5a9be0"></i>indicador dir.</span>
+                <span><i class="dot" style="background:#8a5ae0"></i>médio dir.</span>
+                <span><i class="dot" style="background:#d45ae0"></i>anelar dir.</span>
+                <span><i class="dot" style="background:#ff6b6b"></i>mindinho dir.</span>
+            </div>
+        </div>
+        <div class="keyboard" id="keyboard"></div>
+    </div>
+
+    <!-- ===== apoio ao projeto ===== -->
+    <div class="support-section">
+        <div class="support-title">🤝 apoiar o projeto 💙</div>
+        <p class="support-text">
+            Este aplicativo é <strong>gratuito</strong>. Sempre foi e sempre será.
+        </p>
+        <p class="support-text">
+            Se ajudou você ou sua família, pode apoiar o desenvolvimento com uma transferência voluntária.
+        </p>
+
+        <div class="phone-line">
+            <span class="phone-label">📱 transferência pelo número:</span>
+            <span class="phone-number" id="phoneNumber">8-920-227-56-76</span>
+            <button class="btn-copy" id="copyPhoneBtn">
+                <span>📋</span> copiar número
+            </button>
+        </div>
+
+        <p class="support-note">
+            ✅ o dinheiro chega na hora. sem taxa. seguro.
+        </p>
+        <p class="support-thanks">
+            ❤️ obrigado pelo apoio!
+        </p>
+
+        <a
+            class="catalog-link"
+            href="https://ancf-hue.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            <span>🌟</span>
+            <span>catálogo de aplicativos offline gratuitos Anti-AI Shield</span>
+            <span>👉</span>
+        </a>
+    </div>
+
+    <div class="footer-note">
+        <span>⚡ movimento anti-ia</span>
+        <span>🧠 treine o cérebro e os dedos</span>
+        <span>🇧🇷 layout português</span>
+        <span>🔊 som e voz offline</span>
+    </div>
+</div>
+
+<!-- ===== modal de resultado ===== -->
+<div class="modal-overlay" id="resultsModal" aria-hidden="true" role="dialog" aria-label="resultado do treino">
+    <div class="modal-card">
+        <div class="modal-title">🎉 texto concluído!</div>
+        <div class="stars-row" id="starsRow"></div>
+        <div class="rating-label" id="ratingLabel">aprendiz</div>
+        <div class="record-badge" id="newRecordBadge" hidden>🏆 novo recorde!</div>
+        <div class="modal-stats">
+            <div class="ms-item"><div class="ms-value" id="mSpeed">0</div><div class="ms-label">palavras/min</div></div>
+            <div class="ms-item"><div class="ms-value" id="mAcc">100%</div><div class="ms-label">precisão</div></div>
+            <div class="ms-item"><div class="ms-value" id="mTime">00:00</div><div class="ms-label">tempo</div></div>
+            <div class="ms-item"><div class="ms-value red" id="mErrors">0</div><div class="ms-label">erros</div></div>
+            <div class="ms-item"><div class="ms-value gold" id="mStreak">0</div><div class="ms-label">sequência 🔥</div></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn-primary" id="againBtn">⟳ repetir este texto</button>
+            <button class="btn-secondary" id="newTextBtn">🎲 novo texto</button>
+        </div>
+        <div class="modal-hint">esc — novo texto direto</div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        'use strict';
+
+        var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+        function $(id) { return document.getElementById(id); }
+        function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+        function pad2(n) { return String(n).padStart(2, '0'); }
+        function fmtTime(ms, round) {
+            var s = round ? Math.round(ms / 1000) : Math.floor(ms / 1000);
+            return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+        }
+
+        /* ===== ENGINE-START: lógica pura (sem DOM) ===== */
+        function createEngine(text) {
+            var pos = 0, correct = 0, errors = 0, streak = 0, bestStreak = 0;
+            var startTs = null, finishTs = null;
+            function finished() { return pos >= text.length; }
+            return {
+                text: text,
+                getPos: function() { return pos; },
+                getErrors: function() { return errors; },
+                getStreak: function() { return streak; },
+                getBestStreak: function() { return bestStreak; },
+                getCorrect: function() { return correct; },
+                isFinished: finished,
+                isStarted: function() { return startTs !== null; },
+                typeChar: function(ch, now) {
+                    if (finished()) { return { type: 'ignored' }; }
+                    if (startTs === null) { startTs = now; }
+                    var expected = text.charAt(pos);
+                    if (typeof ch === 'string' && ch.length === 1 && ch.toLowerCase() === expected.toLowerCase()) {
+                        pos++; correct++; streak++;
+                        if (streak > bestStreak) { bestStreak = streak; }
+                        if (finished()) { finishTs = now; }
+                        return { type: 'correct', finished: finished() };
+                    }
+                    errors++; streak = 0;
+                    return { type: 'error', expected: expected };
+                },
+                backspace: function() {
+                    if (finished() || pos === 0) { return false; }
+                    pos--; return true;
+                },
+                accuracy: function() {
+                    var t = correct + errors;
+                    return t ? Math.round(correct / t * 100) : 100;
+                },
+                elapsedMs: function(now) {
+                    if (startTs === null) { return 0; }
+                    return (finishTs !== null ? finishTs : now) - startTs;
+                },
+                wpm: function(now) {
+                    var m = this.elapsedMs(now) / 60000;
+                    if (m <= 0 || correct === 0) { return 0; }
+                    return Math.round((correct / 5) / m);
+                },
+                progress: function() { return text.length ? pos / text.length : 0; }
+            };
+        }
+
+        function calcStars(acc, wpm) {
+            var s = 1;
+            if (acc >= 90) { s++; }
+            if (acc >= 97) { s++; }
+            if (wpm >= 20) { s++; }
+            if (wpm >= 35) { s++; }
+            return Math.min(s, 5);
+        }
+
+        function isCyrillicLetter(ch) {
+            var c = ch.charCodeAt(0);
+            return (c >= 1040 && c <= 1103) || c === 1105 || c === 1025;
+        }
+
+        // decomposição de acentos em teclas mortas do ABNT2
+        var ACCENT_MAP = {
+            'á': { dead: '´', base: 'a', shift: false },
+            'à': { dead: '´', base: 'a', shift: true },
+            'â': { dead: '~', base: 'a', shift: true },
+            'ã': { dead: '~', base: 'a', shift: false },
+            'é': { dead: '´', base: 'e', shift: false },
+            'ê': { dead: '~', base: 'e', shift: true },
+            'í': { dead: '´', base: 'i', shift: false },
+            'ó': { dead: '´', base: 'o', shift: false },
+            'ô': { dead: '~', base: 'o', shift: true },
+            'õ': { dead: '~', base: 'o', shift: false },
+            'ú': { dead: '´', base: 'u', shift: false }
+        };
+        /* ===== ENGINE-END ===== */
+
+        var RATING = { 1: 'novato', 2: 'aprendiz', 3: 'confiante', 4: 'mestre', 5: 'virtuoso' };
+
+        var PHRASES = {
+            go: 'vamos lá!',
+            half: 'metade do texto! continue assim',
+            voiceOn: 'voz ativada',
+            done: function(wpm, acc, rec) {
+                return 'Concluído! Velocidade de ' + wpm + ' palavras por minuto. Precisão de ' + acc + ' por cento.' + (rec ? ' Novo recorde!' : '');
+            }
+        };
+
+        var LAYOUT_HINT_TEXT = '⚠️ parece que o teclado está em russo. mude para o layout português ABNT2 (Alt+Shift ou Win+Space) e continue.';
+
+        // ============================================================
+        //  TECLADO: ABNT2 (português do Brasil)
+        // ============================================================
+        var KEY_ROWS = [
+            [
+                { char: "'", finger: 'f-left-pinky' },
+                { char: '1', finger: 'f-left-pinky' },
+                { char: '2', finger: 'f-left-ring' },
+                { char: '3', finger: 'f-left-middle' },
+                { char: '4', finger: 'f-left-index' },
+                { char: '5', finger: 'f-left-index' },
+                { char: '6', finger: 'f-right-index' },
+                { char: '7', finger: 'f-right-index' },
+                { char: '8', finger: 'f-right-middle' },
+                { char: '9', finger: 'f-right-ring' },
+                { char: '0', finger: 'f-right-pinky' },
+                { char: '-', finger: 'f-right-pinky' },
+                { char: '=', finger: 'f-right-pinky' },
+                { char: '⌫', finger: 'f-right-pinky', wide: true }
+            ],
+            [
+                { char: 'q', finger: 'f-left-pinky' },
+                { char: 'w', finger: 'f-left-ring' },
+                { char: 'e', finger: 'f-left-middle' },
+                { char: 'r', finger: 'f-left-index' },
+                { char: 't', finger: 'f-left-index' },
+                { char: 'y', finger: 'f-right-index' },
+                { char: 'u', finger: 'f-right-index' },
+                { char: 'i', finger: 'f-right-middle' },
+                { char: 'o', finger: 'f-right-ring' },
+                { char: 'p', finger: 'f-right-pinky' },
+                { char: '´', finger: 'f-right-pinky', dead: true },
+                { char: '[', finger: 'f-right-pinky' }
+            ],
+            [
+                { char: 'a', finger: 'f-left-pinky' },
+                { char: 's', finger: 'f-left-ring' },
+                { char: 'd', finger: 'f-left-middle' },
+                { char: 'f', finger: 'f-left-index', homeMarker: true },
+                { char: 'g', finger: 'f-left-index' },
+                { char: 'h', finger: 'f-right-index' },
+                { char: 'j', finger: 'f-right-index', homeMarker: true },
+                { char: 'k', finger: 'f-right-middle' },
+                { char: 'l', finger: 'f-right-ring' },
+                { char: 'ç', finger: 'f-right-pinky' },
+                { char: '~', finger: 'f-right-pinky', dead: true },
+                { char: ']', finger: 'f-right-pinky' },
+                { char: '↵', finger: 'f-right-pinky', wide: true }
+            ],
+            [
+                { char: '⇧', finger: 'f-left-pinky', wide: true },
+                { char: '\\', finger: 'f-left-pinky' },
+                { char: 'z', finger: 'f-left-pinky' },
+                { char: 'x', finger: 'f-left-ring' },
+                { char: 'c', finger: 'f-left-middle' },
+                { char: 'v', finger: 'f-left-index' },
+                { char: 'b', finger: 'f-right-index' },
+                { char: 'n', finger: 'f-right-index' },
+                { char: 'm', finger: 'f-right-middle' },
+                { char: ',', finger: 'f-right-ring' },
+                { char: '.', finger: 'f-right-pinky' },
+                { char: ';', finger: 'f-right-pinky' },
+                { char: '/', finger: 'f-right-pinky' },
+                { char: '⇧', finger: 'f-right-pinky', wide: true }
+            ],
+            [
+                { char: ' ', finger: 'f-thumb', wide: true, space: true }
+            ]
+        ];
+
+        // ============================================================
+        //  TEXTOS: português, minúsculas, com acentos e ç
+        // ============================================================
+        var TEXTS = [
+            "a programação é a arte de criar ordem a partir do caos",
+            "a inteligência artificial ensina você a pensar por si mesmo",
+            "academia deepseek treinador de digitação em português",
+            "digitar rápido liberta a mente para grandes ideias",
+            "cada caractere importa no mundo do código e do significado",
+            "as redes neurais não substituem um humano que sabe pensar e digitar",
+            "velocidade e precisão vêm com prática e atenção",
+            "luís e conceição foram à praia em são paulo no verão",
+            "o código é a poesia da lógica e das regras rígidas",
+            "a academia anti ia treina habilidades sem aprendizado de máquina",
+            "a digitação se baseia na memória muscular e na regularidade",
+            "cada dedo é responsável pelo seu setor do teclado e volta para casa",
+            "a regularidade importa mais que a duração quinze minutos por dia",
+            "não olhe para o teclado mesmo que seja muito lento",
+            "a memória muscular se forma apenas com repetição e atenção",
+            "as letras ç ã õ á é í ó ú â ê são essenciais em português",
+            "o coração de quem pratica bate no ritmo da aprendizagem",
+            "amanhã você vai digitar ainda melhor do que hoje",
+            "a paciência é a chave da velocidade na digitação",
+            "português com ç e til é uma língua cheia de sons bonitos"
+        ];
+
+        // ============================================================
+        //  DOM
+        // ============================================================
+        var textContainer = $('textContainer');
+        var typingInput = $('typingInput');
+        var wpmDisplay = $('wpmDisplay');
+        var accuracyDisplay = $('accuracyDisplay');
+        var errorsDisplay = $('errorsDisplay');
+        var streakDisplay = $('streakDisplay');
+        var timerDisplay = $('timerDisplay');
+        var resetButton = $('resetButton');
+        var keyboardEl = $('keyboard');
+        var progressFill = $('progressFill');
+        var progressLabel = $('progressLabel');
+        var soundToggle = $('soundToggle');
+        var voiceToggle = $('voiceToggle');
+        var speakTextBtn = $('speakTextBtn');
+        var recordChip = $('recordChip');
+        var voiceHint = $('voiceHint');
+        var layoutHint = $('layoutHint');
+        var accentHint = $('accentHint');
+        var resultsModal = $('resultsModal');
+        var starsRow = $('starsRow');
+        var ratingLabel = $('ratingLabel');
+        var newRecordBadge = $('newRecordBadge');
+        var mSpeed = $('mSpeed'), mAcc = $('mAcc'), mTime = $('mTime'), mErrors = $('mErrors'), mStreak = $('mStreak');
+        var againBtn = $('againBtn'), newTextBtn = $('newTextBtn');
+        var confettiCanvas = $('confettiCanvas');
+
+        // ============================================================
+        //  ESTADO
+        // ============================================================
+        var eng = null;
+        var half = 0;
+        var milestone50 = false;
+        var ticker = null;
+        var lastText = null;
+        var modalOpen = false;
+        var charEls = [];
+        var keyMap = new Map();
+        var backspaceEl = null, enterEl = null;
+        var shiftEls = [];
+        var activeKeyEl = null;
+        var deadHintEl = null;
+        var pressTimers = new Map();
+        var confettiRaf = 0;
+        var finishSpeakTimer = 0;
+        var wrongLayoutStreak = 0;
+
+        var LS_PREFS = 'antiai-pt-typing-prefs';
+        var LS_BEST = 'antiai-pt-typing-best';
+
+        function loadJSON(key, fallback) {
+            try {
+                var raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) { return fallback; }
+        }
+        function saveJSON(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+        }
+
+        var prefs = loadJSON(LS_PREFS, { sound: true, voice: true });
+        if (typeof prefs.sound !== 'boolean') { prefs.sound = true; }
+        if (typeof prefs.voice !== 'boolean') { prefs.voice = true; }
+
+        // ============================================================
+        //  SOM: WebAudio, totalmente offline (sem arquivos de áudio)
+        // ============================================================
+        var actx = null, master = null;
+
+        function ensureAudio() {
+            if (!prefs.sound) { return null; }
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) { return null; }
+            if (!actx) {
+                actx = new AC();
+                master = actx.createGain();
+                master.gain.value = 0.5;
+                master.connect(actx.destination);
+            }
+            if (actx.state === 'suspended' && actx.resume) { actx.resume(); }
+            return actx;
+        }
+
+        function tone(freq, dur, type, vol, when, slideTo) {
+            var ctx = ensureAudio();
+            if (!ctx) { return; }
+            var t = ctx.currentTime + (when || 0);
+            var o = ctx.createOscillator();
+            var g = ctx.createGain();
+            o.type = type;
+            o.frequency.setValueAtTime(freq, t);
+            if (slideTo) { o.frequency.exponentialRampToValueAtTime(slideTo, t + dur); }
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.exponentialRampToValueAtTime(vol, t + 0.008);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g);
+            g.connect(master);
+            o.start(t);
+            o.stop(t + dur + 0.02);
+        }
+
+        function sndCorrect() { tone(560 + Math.random() * 60, 0.07, 'sine', 0.14); }
+        function sndError() { tone(165, 0.16, 'sawtooth', 0.16, 0, 105); }
+        function sndBack() { tone(300, 0.05, 'sine', 0.08); }
+        function sndToggle() { tone(880, 0.04, 'sine', 0.08); }
+        function sndMilestone() { tone(660, 0.09, 'triangle', 0.12); tone(880, 0.12, 'triangle', 0.12, 0.09); }
+        function sndFanfare() {
+            var notes = [523.25, 659.25, 783.99, 1046.5];
+            for (var i = 0; i < notes.length; i++) { tone(notes[i], 0.22, 'triangle', 0.14, i * 0.095); }
+            tone(1318.5, 0.4, 'sine', 0.08, 0.42);
+        }
+
+        // ============================================================
+        //  VOZ: speechSynthesis, voz portuguesa (offline)
+        // ============================================================
+        var synth = window.speechSynthesis || null;
+        var ptVoice = null;
+        var speakingLong = false;
+
+        function pickVoice() {
+            if (!synth) { return; }
+            var vs = synth.getVoices() || [];
+            ptVoice = null;
+            var anyPt = null;
+            for (var i = 0; i < vs.length; i++) {
+                var lang = (vs[i].lang || '').toLowerCase();
+                if (lang.indexOf('pt') === 0) {
+                    if (vs[i].localService && !ptVoice) { ptVoice = vs[i]; }
+                    if (!anyPt) { anyPt = vs[i]; }
+                }
+            }
+            if (!ptVoice) { ptVoice = anyPt; }
+            if (voiceHint) {
+                voiceHint.textContent = ptVoice
+                    ? '🔈 o som é sintetizado no navegador; a voz usa a voz portuguesa do sistema — funciona offline.'
+                    : '🔈 voz portuguesa do sistema não encontrada — a voz pode usar o padrão ou ficar muda offline. o som das teclas funciona sempre.';
+            }
+        }
+
+        function speak(text, opts) {
+            opts = opts || {};
+            if (!synth) { return; }
+            if (!prefs.voice && !opts.force) { return; }
+            try {
+                if (speakingLong) { speakingLong = false; updateSpeakBtn(); }
+                synth.cancel();
+                var u = new SpeechSynthesisUtterance(text);
+                u.lang = 'pt-BR';
+                if (ptVoice) { u.voice = ptVoice; }
+                u.rate = 1.03;
+                u.pitch = 1;
+                if (opts.long) {
+                    speakingLong = true;
+                    u.onend = function() { speakingLong = false; updateSpeakBtn(); };
+                    u.onerror = function() { speakingLong = false; updateSpeakBtn(); };
+                }
+                synth.speak(u);
+            } catch (e) {}
+        }
+
+        function stopSpeech() {
+            if (synth) { try { synth.cancel(); } catch (e) {} }
+            speakingLong = false;
+            updateSpeakBtn();
+        }
+
+        function updateSpeakBtn() {
+            speakTextBtn.textContent = speakingLong ? '⏹ parar leitura' : '📖 ler texto';
+            speakTextBtn.classList.toggle('on', speakingLong);
+        }
+
+        // ============================================================
+        //  INTERRUPTORES E RECORDE
+        // ============================================================
+        function renderToggles() {
+            soundToggle.textContent = prefs.sound ? '🔊 som: ligado' : '🔇 som: desligado';
+            soundToggle.classList.toggle('on', prefs.sound);
+            soundToggle.setAttribute('aria-pressed', String(prefs.sound));
+            voiceToggle.textContent = prefs.voice ? '🗣 voz: ligada' : '🔕 voz: desligada';
+            voiceToggle.classList.toggle('on', prefs.voice);
+            voiceToggle.setAttribute('aria-pressed', String(prefs.voice));
+        }
+
+        function renderRecord() {
+            var b = loadJSON(LS_BEST, null);
+            recordChip.textContent = b ? ('🏆 ' + b.wpm + ' p/min · ' + b.acc + '%') : '🏆 recorde: —';
+        }
+
+        // ============================================================
+        //  TECLADO: construção e destaque
+        // ============================================================
+        function buildKeyboard() {
+            keyboardEl.innerHTML = '';
+            keyMap.clear();
+            shiftEls = [];
+            backspaceEl = null;
+            enterEl = null;
+
+            KEY_ROWS.forEach(function(row) {
+                var rowEl = document.createElement('div');
+                rowEl.className = 'kb-row';
+
+                row.forEach(function(keyData) {
+                    var keyEl = document.createElement('div');
+                    keyEl.className = 'key ' + keyData.finger;
+                    if (keyData.wide) { keyEl.classList.add('wide'); }
+                    if (keyData.space) { keyEl.classList.add('space'); }
+                    if (keyData.homeMarker) { keyEl.classList.add('home-marker'); }
+                    if (keyData.char === '⇧') { keyEl.classList.add('key-shift'); shiftEls.push(keyEl); }
+                    if (keyData.char === '⌫') { backspaceEl = keyEl; }
+                    if (keyData.char === '↵') { enterEl = keyEl; }
+
+                    keyEl.dataset.char = keyData.char;
+                    if (keyData.dead) { keyEl.dataset.dead = '1'; }
+                    keyEl.setAttribute('role', 'button');
+                    keyEl.title = 'pode clicar com o mouse ou o dedo';
+
+                    var charSpan = document.createElement('span');
+                    charSpan.className = 'char';
+                    charSpan.textContent = keyData.char === ' ' ? 'espaço' : keyData.char;
+                    keyEl.appendChild(charSpan);
+
+                    keyMap.set(keyData.char.toLowerCase(), keyEl);
+                    if (keyData.char === ' ') { keyMap.set(' ', keyEl); }
+
+                    rowEl.appendChild(keyEl);
+                });
+
+                keyboardEl.appendChild(rowEl);
+            });
+        }
+
+        function flashPressed(el) {
+            if (!el) { return; }
+            el.classList.add('pressed');
+            if (pressTimers.has(el)) { clearTimeout(pressTimers.get(el)); }
+            pressTimers.set(el, setTimeout(function() { el.classList.remove('pressed'); }, 130));
+        }
+
+        function flashError(el) {
+            if (!el) { return; }
+            el.classList.add('error-key');
+            setTimeout(function() { el.classList.remove('error-key'); }, 280);
+        }
+
+        function clearActiveKey() {
+            if (activeKeyEl) {
+                activeKeyEl.classList.remove('active-key');
+                activeKeyEl = null;
+            }
+            if (deadHintEl) {
+                deadHintEl.classList.remove('dead-hint');
+                deadHintEl = null;
+            }
+        }
+
+        function hideAccentHint() { accentHint.hidden = true; }
+
+        function highlightCurrentKey() {
+            clearActiveKey();
+            if (!eng || eng.isFinished()) { hideAccentHint(); return; }
+            var ch = eng.text.charAt(eng.getPos());
+            var lower = ch.toLowerCase();
+            var info = ACCENT_MAP[lower];
+            if (info) {
+                var baseEl = keyMap.get(info.base);
+                var deadEl = keyMap.get(info.dead);
+                if (baseEl) { baseEl.classList.add('active-key'); activeKeyEl = baseEl; }
+                if (deadEl) { deadEl.classList.add('dead-hint'); deadHintEl = deadEl; }
+                var combo = (info.shift ? 'shift+' : '') + info.dead + ' + ' + info.base;
+                accentHint.innerHTML = '<span class="combo">' + ch + ' = ' + combo + '</span><span class="tap">toque para inserir</span>';
+                accentHint.hidden = false;
+            } else {
+                hideAccentHint();
+                var keyEl = keyMap.get(lower);
+                if (keyEl) {
+                    keyEl.classList.add('active-key');
+                    activeKeyEl = keyEl;
+                }
+            }
+        }
+
+        // ============================================================
+        //  AVISO DE LAYOUT
+        // ============================================================
+        function showLayoutHint() {
+            layoutHint.textContent = LAYOUT_HINT_TEXT;
+            layoutHint.hidden = false;
+        }
+        function hideLayoutHint() {
+            layoutHint.hidden = true;
+            wrongLayoutStreak = 0;
+        }
+
+        // ============================================================
+        //  TEXTO: spans por caractere, agrupados por palavra
+        // ============================================================
+        function buildTextDOM() {
+            textContainer.innerHTML = '';
+            charEls = [];
+            var word = document.createElement('span');
+            word.className = 'word';
+            var count = 0;
+            for (var i = 0; i < eng.text.length; i++) {
+                var c = eng.text.charAt(i);
+                var s = document.createElement('span');
+                s.className = 'ch';
+                s.textContent = c;
+                charEls.push(s);
+                word.appendChild(s);
+                count++;
+                if (c === ' ') {
+                    textContainer.appendChild(word);
+                    word = document.createElement('span');
+                    word.className = 'word';
+                    count = 0;
+                }
+            }
+            if (count > 0) { textContainer.appendChild(word); }
+        }
+
+        function updateTextDOM(prevPos) {
+            var pos = eng.getPos();
+            var fin = eng.isFinished();
+            for (var i = 0; i < charEls.length; i++) {
+                var cls = 'ch';
+                if (i < pos) { cls = 'ch correct'; }
+                else if (i === pos && !fin) { cls = 'ch current'; }
+                charEls[i].className = cls;
+            }
+            if (pos > prevPos && !REDUCED) {
+                var el = charEls[pos - 1];
+                if (el) {
+                    el.classList.add('pop');
+                    setTimeout(function() { el.classList.remove('pop'); }, 200);
+                }
+            }
+        }
+
+        // ============================================================
+        //  ESTATÍSTICAS / PROGRESSO
+        // ============================================================
+        function renderStats(now) {
+            wpmDisplay.textContent = String(clamp(eng.wpm(now), 0, 999));
+            accuracyDisplay.textContent = eng.accuracy() + '%';
+            errorsDisplay.textContent = String(eng.getErrors());
+            streakDisplay.textContent = String(eng.getStreak());
+            streakDisplay.classList.toggle('hot', eng.getStreak() >= 10 && eng.getStreak() < 25);
+            streakDisplay.classList.toggle('blaze', eng.getStreak() >= 25);
+            timerDisplay.textContent = fmtTime(eng.elapsedMs(now), eng.isFinished());
+            var pct = Math.round(eng.progress() * 100);
+            progressFill.style.width = pct + '%';
+            progressLabel.textContent = pct + '%';
+        }
+
+        function bumpEl(el) {
+            el.classList.remove('bump');
+            void el.offsetWidth;
+            el.classList.add('bump');
+        }
+
+        function startTicker() {
+            stopTicker();
+            ticker = setInterval(function() {
+                if (eng && !eng.isFinished()) { renderStats(Date.now()); }
+            }, 250);
+        }
+        function stopTicker() {
+            if (ticker) { clearInterval(ticker); ticker = null; }
+        }
+
+        // ============================================================
+        //  FLUXO PRINCIPAL
+        // ============================================================
+        function processChar(ch) {
+            if (!eng || eng.isFinished() || modalOpen) { return; }
+            var now = Date.now();
+            var prevPos = eng.getPos();
+            var wasStarted = eng.isStarted();
+            var res = eng.typeChar(ch, now);
+            if (res.type === 'ignored') { return; }
+
+            if (!wasStarted) {
+                startTicker();
+                speak(PHRASES.go);
+            }
+
+            if (res.type === 'correct') {
+                typingInput.value = eng.text.slice(0, eng.getPos());
+                sndCorrect();
+                updateTextDOM(prevPos);
+                highlightCurrentKey();
+                renderStats(now);
+                hideLayoutHint();
+                if (!milestone50 && prevPos < half && eng.getPos() >= half && !res.finished) {
+                    milestone50 = true;
+                    sndMilestone();
+                    speak(PHRASES.half);
+                }
+                if (res.finished) { finalize(); }
+            } else {
+                sndError();
+                flashError(keyMap.get(res.expected.toLowerCase()));
+                typingInput.classList.remove('shake');
+                void typingInput.offsetWidth;
+                typingInput.classList.add('shake');
+                bumpEl(errorsDisplay);
+                renderStats(now);
+                if (isCyrillicLetter(ch)) {
+                    wrongLayoutStreak++;
+                    if (wrongLayoutStreak >= 3) { showLayoutHint(); }
+                } else {
+                    wrongLayoutStreak = 0;
+                }
+            }
+        }
+
+        function handleBackspace() {
+            if (!eng || eng.isFinished() || modalOpen) { return; }
+            var prev = eng.getPos();
+            if (eng.backspace()) {
+                typingInput.value = eng.text.slice(0, eng.getPos());
+                sndBack();
+                updateTextDOM(prev);
+                highlightCurrentKey();
+                renderStats(Date.now());
+            }
+        }
+
+        function finalize() {
+            stopTicker();
+            var now = Date.now();
+            var wpm = clamp(eng.wpm(now), 0, 999);
+            var acc = eng.accuracy();
+
+            renderStats(now);
+            textContainer.classList.add('complete-message');
+            clearActiveKey();
+            hideAccentHint();
+            typingInput.disabled = true;
+
+            var best = loadJSON(LS_BEST, null);
+            var isRecord = !best || wpm > best.wpm || (wpm === best.wpm && acc > best.acc);
+            if (isRecord) {
+                saveJSON(LS_BEST, { wpm: wpm, acc: acc, date: Date.now() });
+                renderRecord();
+            }
+
+            mSpeed.textContent = String(wpm);
+            mAcc.textContent = acc + '%';
+            mTime.textContent = fmtTime(eng.elapsedMs(now), true);
+            mErrors.textContent = String(eng.getErrors());
+            mStreak.textContent = String(eng.getBestStreak());
+
+            var n = calcStars(acc, wpm);
+            starsRow.innerHTML = '';
+            for (var i = 0; i < 5; i++) {
+                var st = document.createElement('span');
+                st.className = i < n ? 'star filled' : 'star';
+                st.textContent = '★';
+                st.style.animationDelay = (i * 90) + 'ms';
+                starsRow.appendChild(st);
+            }
+            ratingLabel.textContent = RATING[n];
+            newRecordBadge.hidden = !isRecord;
+
+            openModal();
+            confettiBurst();
+            sndFanfare();
+            var phrase = PHRASES.done(wpm, acc, isRecord);
+            finishSpeakTimer = setTimeout(function() { speak(phrase); }, 550);
+        }
+
+        function pickText() {
+            var pool = TEXTS.filter(function(t) { return t !== lastText; });
+            if (!pool.length) { pool = TEXTS; }
+            return pool[Math.floor(Math.random() * pool.length)];
+        }
+
+        function resetExercise(text) {
+            if (finishSpeakTimer) { clearTimeout(finishSpeakTimer); finishSpeakTimer = 0; }
+            stopSpeech();
+            stopTicker();
+            closeModal();
+            hideLayoutHint();
+            hideAccentHint();
+            if (confettiRaf) { cancelAnimationFrame(confettiRaf); confettiRaf = 0; }
+
+            var t = (typeof text === 'string' && text.length) ? text : pickText();
+            lastText = t;
+            eng = createEngine(t);
+            half = Math.floor(t.length / 2);
+            milestone50 = false;
+
+            typingInput.value = '';
+            typingInput.disabled = false;
+            typingInput.classList.remove('shake');
+            textContainer.classList.remove('complete-message');
+
+            buildTextDOM();
+            updateTextDOM(0);
+            highlightCurrentKey();
+            renderStats(Date.now());
+            typingInput.focus();
+        }
+
+        // ============================================================
+        //  MODAL
+        // ============================================================
+        function openModal() {
+            modalOpen = true;
+            resultsModal.classList.add('show');
+            resultsModal.setAttribute('aria-hidden', 'false');
+            againBtn.focus();
+        }
+        function closeModal() {
+            modalOpen = false;
+            resultsModal.classList.remove('show');
+            resultsModal.setAttribute('aria-hidden', 'true');
+        }
+
+        // ============================================================
+        //  CONFETE (canvas, sem bibliotecas)
+        // ============================================================
+        function confettiBurst() {
+            if (REDUCED) { return; }
+            var cv = confettiCanvas;
+            var ctx = cv.getContext && cv.getContext('2d');
+            if (!ctx) { return; }
+            cv.width = window.innerWidth || 1200;
+            cv.height = window.innerHeight || 800;
+            var colors = ['#00ffb3', '#5a9be0', '#ff6b9d', '#ffd966', '#c0ffee', '#ffffff'];
+            var parts = [];
+            for (var i = 0; i < 150; i++) {
+                parts.push({
+                    x: Math.random() * cv.width,
+                    y: -20 - Math.random() * cv.height * 0.3,
+                    vx: (Math.random() - 0.5) * 2.4,
+                    vy: 2 + Math.random() * 3.5,
+                    size: 5 + Math.random() * 7,
+                    rot: Math.random() * Math.PI,
+                    vr: (Math.random() - 0.5) * 0.25,
+                    color: colors[i % colors.length],
+                    round: Math.random() < 0.5
+                });
+            }
+            var t0 = Date.now();
+            function frame() {
+                var el = Date.now() - t0;
+                ctx.clearRect(0, 0, cv.width, cv.height);
+                if (el > 2800) { confettiRaf = 0; return; }
+                var fade = el > 2200 ? Math.max(0, 1 - (el - 2200) / 600) : 1;
+                for (var j = 0; j < parts.length; j++) {
+                    var p = parts[j];
+                    p.x += p.vx; p.y += p.vy; p.vy += 0.045; p.rot += p.vr;
+                    ctx.save();
+                    ctx.globalAlpha = fade;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.rot);
+                    ctx.fillStyle = p.color;
+                    if (p.round) {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                    }
+                    ctx.restore();
+                }
+                confettiRaf = requestAnimationFrame(frame);
+            }
+            confettiRaf = requestAnimationFrame(frame);
+        }
+
+        // ============================================================
+        //  COPIAR NÚMERO
+        // ============================================================
+        function setupCopyPhone() {
+            var copyBtn = $('copyPhoneBtn');
+            var phoneRaw = '89202275676';
+
+            function ok() {
+                copyBtn.classList.add('copied');
+                copyBtn.innerHTML = '<span>✅</span> copiado!';
+                setTimeout(function() {
+                    copyBtn.classList.remove('copied');
+                    copyBtn.innerHTML = '<span>📋</span> copiar número';
+                }, 2000);
+            }
+
+            copyBtn.addEventListener('click', function() {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(phoneRaw).then(ok, fallback);
+                } else { fallback(); }
+
+                function fallback() {
+                    var temp = document.createElement('textarea');
+                    temp.value = phoneRaw;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        ok();
+                    } catch (e) {
+                        alert('não foi possível copiar. número: 8-920-227-56-76');
+                    }
+                    document.body.removeChild(temp);
+                }
+            });
+        }
+
+        // ============================================================
+        //  EVENTOS
+        // ============================================================
+        function wireEvents() {
+            typingInput.addEventListener('keydown', function(e) {
+                if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+                if (e.key === 'Escape') { return; }
+                if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    flashPressed(backspaceEl);
+                    handleBackspace();
+                    return;
+                }
+                if (e.key === 'Shift') { shiftEls.forEach(flashPressed); return; }
+                if (e.key === 'Enter') { e.preventDefault(); flashPressed(enterEl); return; }
+                if (e.key === 'Dead') { return; } // tecla morta: aguarda o caractere composto
+                if (e.key && e.key.length === 1) {
+                    e.preventDefault();
+                    if (e.repeat) { return; }
+                    flashPressed(keyMap.get(e.key.toLowerCase()));
+                    processChar(e.key);
+                    return;
+                }
+                if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].indexOf(e.key) !== -1) {
+                    e.preventDefault();
+                }
+            });
+
+            typingInput.addEventListener('beforeinput', function(e) {
+                var t = e.inputType || '';
+                if (t.indexOf('insert') === 0) {
+                    e.preventDefault();
+                    var data = e.data || '';
+                    for (var i = 0; i < data.length; i++) { processChar(data.charAt(i)); }
+                } else if (t === 'deleteContentBackward') {
+                    e.preventDefault();
+                    handleBackspace();
+                } else if (t.indexOf('delete') === 0) {
+                    e.preventDefault();
+                }
+            });
+
+            typingInput.addEventListener('paste', function(e) { e.preventDefault(); });
+            typingInput.addEventListener('drop', function(e) { e.preventDefault(); });
+            typingInput.addEventListener('focus', function() { highlightCurrentKey(); });
+
+            keyboardEl.addEventListener('pointerdown', function(e) {
+                var k = e.target && e.target.closest ? e.target.closest('.key') : null;
+                if (!k) { return; }
+                e.preventDefault();
+                flashPressed(k);
+                if (k.dataset.dead === '1') { return; } // tecla morta: só destaque
+                var c = k.dataset.char;
+                if (c === '⌫') { handleBackspace(); }
+                else if (c === '⇧' || c === '↵') { /* só destaque */ }
+                else if (typeof c === 'string' && c.length === 1) { processChar(c); }
+            });
+
+            // dica de acento clicável (útil no celular, sem teclas mortas físicas)
+            accentHint.addEventListener('click', function() {
+                if (!eng || eng.isFinished() || modalOpen) { return; }
+                processChar(eng.text.charAt(eng.getPos()));
+                typingInput.focus();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    resetExercise();
+                    return;
+                }
+                if (e.ctrlKey || e.metaKey || e.altKey || modalOpen) { return; }
+                if (e.target === typingInput) { return; }
+                var tag = (e.target && e.target.tagName || '').toLowerCase();
+                if (['button', 'a', 'input', 'textarea', 'select'].indexOf(tag) !== -1) { return; }
+                if (e.key && e.key.length === 1 && !e.repeat) {
+                    e.preventDefault();
+                    typingInput.focus();
+                    flashPressed(keyMap.get(e.key.toLowerCase()));
+                    processChar(e.key);
+                }
+            });
+
+            resetButton.addEventListener('click', function() { resetExercise(); });
+            againBtn.addEventListener('click', function() { resetExercise(eng.text); });
+            newTextBtn.addEventListener('click', function() { resetExercise(); });
+            resultsModal.addEventListener('click', function(e) { if (e.target === resultsModal) { resetExercise(); } });
+            textContainer.addEventListener('click', function() { typingInput.focus(); });
+
+            soundToggle.addEventListener('click', function() {
+                prefs.sound = !prefs.sound;
+                saveJSON(LS_PREFS, prefs);
+                renderToggles();
+                if (prefs.sound) { sndToggle(); }
+                typingInput.focus();
+            });
+
+            voiceToggle.addEventListener('click', function() {
+                prefs.voice = !prefs.voice;
+                saveJSON(LS_PREFS, prefs);
+                renderToggles();
+                if (prefs.voice) { speak(PHRASES.voiceOn); }
+                else { stopSpeech(); }
+                typingInput.focus();
+            });
+
+            speakTextBtn.addEventListener('click', function() {
+                if (!synth) { return; }
+                if (speakingLong) { stopSpeech(); }
+                else { speak(eng.text, { long: true, force: true }); updateSpeakBtn(); }
+            });
+        }
+
+        // ============================================================
+        //  INICIALIZAÇÃO
+        // ============================================================
+        function init() {
+            buildKeyboard();
+            renderToggles();
+            renderRecord();
+
+            if (!synth) {
+                voiceToggle.disabled = true;
+                speakTextBtn.disabled = true;
+                voiceHint.textContent = '🔈 este navegador não suporta voz, mas o som das teclas (WebAudio) funciona offline.';
+            } else {
+                pickVoice();
+                synth.onvoiceschanged = pickVoice;
+            }
+
+            wireEvents();
+            setupCopyPhone();
+            resetExercise();
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    })();
+</script>
+</body>
+</html>
